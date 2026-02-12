@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Surpresa para Ana Luiza</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+        }
+        .container {
+            text-align: center;
+            position: absolute;
+        }
+        .message {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            position: absolute;
+            transition: 0.3s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:hover, button:active {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="message" class="message">
+            Tá quase lá, Ana Luiza! Clique mais uma vez!
+        </div>
+        <button id="clickButton">Clique Aqui</button>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const button = document.getElementById('clickButton');
+        const message = document.getElementById('message');
+
+        function moveButton() {
+            const maxX = window.innerWidth - button.offsetWidth - 20;
+            const maxY = window.innerHeight - button.offsetHeight - 20;
+            const randomX = Math.max(0, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(0, Math.floor(Math.random() * maxY));
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+        }
+
+        button.addEventListener('click', function(event) {
+            event.preventDefault();
+            clickCount++;
+            if (clickCount < 5) {
+                moveButton();
+                message.style.display = 'block';
+                setTimeout(() => message.style.display = 'none', 2000);
+            } else {
+                window.location.href = 'https://www.youtube.com/watch?v=8aRor905cCw&autoplay=1';
+            }
+        });
+
+        moveButton();
+    </script>
+</body>
+</html>
